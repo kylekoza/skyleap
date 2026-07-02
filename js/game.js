@@ -38,8 +38,10 @@ class Game {
   action() {
     this.audio.unlock();
     if (this.state === STATE.MENU || this.state === STATE.GAMEOVER) {
-      this.input.enableTilt(); // request tilt from this user gesture
+      // Start first: enabling tilt can throw on iOS, and it must never block
+      // the game from starting.
       this.start();
+      this.input.enableTilt(); // request tilt from this user gesture
     }
   }
 

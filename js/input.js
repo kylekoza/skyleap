@@ -72,13 +72,33 @@ class Input {
     c.addEventListener('touchend', end);
     c.addEventListener('touchcancel', end);
 
-    // A plain click/tap counts as the action (start/restart). Listen on
-    // window, not the canvas: the start/game-over overlays sit on top of the
-    // canvas, so taps on them never reach a canvas listener. (The mute button
-    // stops propagation so it doesn't trigger this. Steering drags on the
-    // canvas preventDefault on touchstart, which suppresses their synthetic
-    // click, so releasing a drag can't accidentally restart.)
+    // Start/restart on tap or click, anywhere on screen.
+    //
+    // Listen on window, not the canvas: the start/game-over overlays sit on top
+    // of the canvas as siblings, so taps on them never bubble to a canvas
+    // listener. We also can't rely on the synthetic `click` alone — iOS Safari
+    // doesn't reliably deliver bubbled clicks from non-interactive <div>s to a
+    // window listener — so we detect a tap from the touch events directly.
+    //
+    // A tap is a touch that doesn't move much; a steering drag moves and is
+    // ignored here, so releasing a drag (even at the moment of death) can't
+    // accidentally restart. The mute button stops click propagation; a stray
+    // onAction() during play is harmless (the game ignores it unless it's on
+    // the menu or game-over screen).
     window.addEventListener('click', () => this.onAction());
+
+    let tapX = 0, tapY = 0, tapMoved = false;
+    window.addEventListener('touchstart', (e) => {
+      const t = e.changedTouches[0];
+      tapX = t.clientX; tapY = t.clientY; tapMoved = false;
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      const t = e.changedTouches[0];
+      if (Math.abs(t.clientX - tapX) > 12 || Math.abs(t.clientY - tapY) > 12) tapMoved = true;
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      if (!tapMoved) this.onAction();
+    }, { passive: true });
   }
 
   // Request tilt permission (iOS 13+ needs this from a user gesture).
@@ -94,10 +114,16 @@ class Input {
         }
       });
     };
-    if (typeof DOE.requestPermission === 'function') {
-      DOE.requestPermission().then((state) => { if (state === 'granted') attach(); }).catch(() => {});
-    } else {
-      attach();
+    try {
+      if (typeof DOE.requestPermission === 'function') {
+        // iOS 13+. requestPermission can also throw synchronously if it can't
+        // tie to a user gesture — the try/catch below keeps that from bubbling.
+        DOE.requestPermission().then((state) => { if (state === 'granted') attach(); }).catch(() => {});
+      } else {
+        attach();
+      }
+    } catch {
+      // Tilt is optional; never let it break anything.
     }
   }
 }

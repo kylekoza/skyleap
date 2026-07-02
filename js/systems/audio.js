@@ -6,13 +6,18 @@ class AudioFX {
     this.muted = false;
   }
 
-  // Call from a user gesture (start tap/click) to unlock audio.
+  // Call from a user gesture (start tap/click) to unlock audio. Wrapped so a
+  // failure here can never block the game from starting.
   unlock() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) this.ctx = new AC();
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    } catch {
+      // Audio is optional.
     }
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
   }
 
   toggleMute() {
