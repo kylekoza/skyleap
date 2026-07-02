@@ -72,8 +72,13 @@ class Input {
     c.addEventListener('touchend', end);
     c.addEventListener('touchcancel', end);
 
-    // A plain click/tap counts as the action (start/restart).
-    c.addEventListener('click', () => this.onAction());
+    // A plain click/tap counts as the action (start/restart). Listen on
+    // window, not the canvas: the start/game-over overlays sit on top of the
+    // canvas, so taps on them never reach a canvas listener. (The mute button
+    // stops propagation so it doesn't trigger this. Steering drags on the
+    // canvas preventDefault on touchstart, which suppresses their synthetic
+    // click, so releasing a drag can't accidentally restart.)
+    window.addEventListener('click', () => this.onAction());
   }
 
   // Request tilt permission (iOS 13+ needs this from a user gesture).
