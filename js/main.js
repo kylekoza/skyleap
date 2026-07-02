@@ -65,6 +65,3 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-
-// Signal the on-screen diagnostic that all scripts ran without a load error.
-if (window.__diagBoot) window.__diagBoot();

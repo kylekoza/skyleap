@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#7ec8f0" />
   <title>Sky Leap 🐿️</title>
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
-  <!-- On-screen error reporter: phones have no visible console, so surface any
-       load/runtime error (and a tiny boot marker) right on the page. -->
+  <!-- Silent error reporter: phones have no visible console, so surface any
+       load/runtime error on-screen. Shows nothing unless something breaks. -->
   <script>
     (function () {
       function banner(bg, msg) {
@@ -32,10 +32,6 @@
       window.addEventListener('unhandledrejection', function (e) {
         banner('#8e44ad', 'Promise rejected: ' + (e.reason && (e.reason.message || e.reason)));
       });
-      // Flip to a green "booted" marker once the last script has run (see
-      // main.js). If you only ever see this, JS loaded fine and the issue is
-      // elsewhere; if you see red, that's the culprit.
-      window.__diagBoot = function () { banner('rgba(30,120,60,.85)', 'Booted OK ✓ — tap to play'); };
     })();
   </script>
 
@@ -82,19 +78,19 @@
   <!-- Classic scripts, loaded dependency-first so it runs straight from file://.
        The ?v= query busts stale browser caches (iOS Safari caches JS hard) —
        bump BUILD in every commit that changes JS/CSS so clients refetch. -->
-  <script src="js/config.js?v=6"></script>
-  <script src="js/utils.js?v=6"></script>
-  <script src="js/entities/player.js?v=6"></script>
-  <script src="js/entities/platform.js?v=6"></script>
-  <script src="js/entities/acorn.js?v=6"></script>
-  <script src="js/entities/hawk.js?v=6"></script>
-  <script src="js/systems/camera.js?v=6"></script>
-  <script src="js/systems/particles.js?v=6"></script>
-  <script src="js/systems/audio.js?v=6"></script>
-  <script src="js/systems/storage.js?v=6"></script>
-  <script src="js/systems/spawner.js?v=6"></script>
-  <script src="js/input.js?v=6"></script>
-  <script src="js/game.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/utils.js?v=7"></script>
+  <script src="js/entities/player.js?v=7"></script>
+  <script src="js/entities/platform.js?v=7"></script>
+  <script src="js/entities/acorn.js?v=7"></script>
+  <script src="js/entities/hawk.js?v=7"></script>
+  <script src="js/systems/camera.js?v=7"></script>
+  <script src="js/systems/particles.js?v=7"></script>
+  <script src="js/systems/audio.js?v=7"></script>
+  <script src="js/systems/storage.js?v=7"></script>
+  <script src="js/systems/spawner.js?v=7"></script>
+  <script src="js/input.js?v=7"></script>
+  <script src="js/game.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

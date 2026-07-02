@@ -1,6 +1,13 @@
 // Unifies keyboard, touch-drag, and device-tilt into a single steer scalar
 // in [-1, 1], read by the game each frame. Also exposes an "action" callback
 // for start/restart (key press / tap / click).
+
+// Touch/tilt sensitivity — larger = gentler (needs more drag/tilt to reach full
+// steering). Tuned so small mobile movements don't snap the squirrel to full
+// speed.
+const DRAG_FULL_PX = 115;  // horizontal drag distance for full deflection
+const TILT_FULL_DEG = 34;  // device tilt (gamma, degrees) for full deflection
+
 class Input {
   constructor(canvas, onAction) {
     this.canvas = canvas;
@@ -54,9 +61,9 @@ class Input {
       for (const t of e.changedTouches) {
         if (t.identifier === this._touchId) {
           const dx = t.clientX - this._touchStartX;
-          // ~70px of drag = full deflection; re-center the anchor so it tracks.
-          this.touchSteer = clamp(dx / 70, -1, 1);
-          this._touchStartX = t.clientX - this.touchSteer * 70;
+          // Map drag distance to steer, re-centering the anchor so it tracks.
+          this.touchSteer = clamp(dx / DRAG_FULL_PX, -1, 1);
+          this._touchStartX = t.clientX - this.touchSteer * DRAG_FULL_PX;
         }
       }
     }, { passive: false });
@@ -107,9 +114,9 @@ class Input {
     if (!DOE) return;
     const attach = () => {
       window.addEventListener('deviceorientation', (e) => {
-        // gamma: left/right tilt in degrees. ~25deg = full deflection.
+        // gamma: left/right tilt in degrees.
         if (e.gamma != null) {
-          this.tiltSteer = clamp(e.gamma / 25, -1, 1);
+          this.tiltSteer = clamp(e.gamma / TILT_FULL_DEG, -1, 1);
           this.tiltEnabled = true;
         }
       });

@@ -29,14 +29,14 @@ const TRUNK = {
 };
 
 const BRANCH = {
-  MIN_WIDTH: 78,
+  MIN_WIDTH: 84,
   MAX_WIDTH: 150,
   HEIGHT: 18,
   // Vertical gap between successive branches. Grows with difficulty.
   MIN_GAP: 70,
-  MAX_GAP: 118,
-  HARD_MIN_GAP: 96,
-  HARD_MAX_GAP: 150,
+  MAX_GAP: 114,
+  HARD_MIN_GAP: 90,
+  HARD_MAX_GAP: 136,
 };
 
 const ACORN = {
@@ -50,9 +50,9 @@ const HAWK = {
   HEIGHT: 40,
   SPEED: 130,             // horizontal patrol speed (units/s)
   // Altitude (in meters) at which hawks start appearing, and how frequency ramps.
-  START_METERS: 45,
+  START_METERS: 58,
   BASE_CHANCE: 0.05,
-  MAX_CHANCE: 0.32,
+  MAX_CHANCE: 0.26,
 };
 
 const SCORE = {
@@ -61,7 +61,7 @@ const SCORE = {
 
 const DIFFICULTY = {
   // Meters over which the game ramps from easy to hard spawn parameters.
-  RAMP_METERS: 260,
+  RAMP_METERS: 320,
 };
 
 // Sky palette shifts with altitude: warm day at the bottom, crisp deep blue up
