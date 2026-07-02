@@ -1,0 +1,5 @@
+# Local Claude Code config (launch settings, etc.)
+.claude/
+
+# macOS
+.DS_Store

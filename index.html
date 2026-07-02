@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#7ec8f0" />
+  <title>Sky Leap 🐿️</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game"></canvas>
+
+    <!-- Live HUD during play -->
+    <div id="hud" class="hidden">
+      <div id="score-box"><span id="score">0</span><span class="unit">m</span></div>
+      <div id="acorn-box">🌰 <span id="acorns">0</span></div>
+      <button id="mute-btn" aria-label="Toggle sound">🔊</button>
+    </div>
+
+    <!-- Start / title screen -->
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <h1>Sky Leap</h1>
+        <p class="tag">🐿️ How high can you climb?</p>
+        <p class="how">Steer left / right — the squirrel bounces on its own.<br />Grab acorns for bonus points, dodge hawks, don't fall!</p>
+        <div class="cta pulse">Tap or press Space to play</div>
+        <p class="controls">⌨️ Arrows / A · D &nbsp;&nbsp; 📱 Tilt or drag</p>
+        <div class="board">
+          <h2>🏆 Best Climbs</h2>
+          <ol id="start-scores" class="scores"></ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game over screen -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="panel">
+        <h1>Game Over</h1>
+        <p id="new-best" class="new-best hidden">🎉 New Best!</p>
+        <p class="score-line">Height: <span id="final-score">0</span> m</p>
+        <div class="board">
+          <h2>🏆 Best Climbs</h2>
+          <ol id="gameover-scores" class="scores"></ol>
+        </div>
+        <div class="cta pulse">Tap or press Space to retry</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic scripts, loaded dependency-first so it runs straight from file://. -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/entities/player.js"></script>
+  <script src="js/entities/platform.js"></script>
+  <script src="js/entities/acorn.js"></script>
+  <script src="js/entities/hawk.js"></script>
+  <script src="js/systems/camera.js"></script>
+  <script src="js/systems/particles.js"></script>
+  <script src="js/systems/audio.js"></script>
+  <script src="js/systems/storage.js"></script>
+  <script src="js/systems/spawner.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
