@@ -9,9 +9,8 @@ const VIEW = {
 const PHYSICS = {
   GRAVITY: 2000,          // downward accel (units/s^2)
   JUMP_VELOCITY: -1000,   // impulse applied on landing (negative = up)
-  MOVE_SPEED: 520,        // max horizontal speed from steering (units/s)
-  MOVE_ACCEL: 4000,       // how quickly steering ramps horizontal velocity
-  MOVE_FRICTION: 2600,    // decel when no steer input
+  MOVE_SPEED: 480,        // max horizontal speed at full steer (units/s)
+  MOVE_RESPONSE: 22,      // how fast vx approaches its target (higher = less inertia)
 };
 
 const PLAYER = {

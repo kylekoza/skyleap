@@ -29,15 +29,13 @@ class Player {
   // steer is a normalized [-1, 1] scalar from input.js.
   update(dt, steer) {
     // Horizontal: accelerate toward steer target, or apply friction when idle.
-    if (steer !== 0) {
-      this.vx += steer * PHYSICS.MOVE_ACCEL * dt;
-      this.vx = clamp(this.vx, -PHYSICS.MOVE_SPEED, PHYSICS.MOVE_SPEED);
-      this.facing = steer > 0 ? 1 : -1;
-    } else {
-      const drop = PHYSICS.MOVE_FRICTION * dt;
-      if (Math.abs(this.vx) <= drop) this.vx = 0;
-      else this.vx -= Math.sign(this.vx) * drop;
-    }
+    // Horizontal: velocity tracks a target set directly by how far you steer,
+    // so a half-drag holds half speed (not ramping to max), and releasing stops
+    // almost immediately. High MOVE_RESPONSE = tight, low-inertia control.
+    const targetVx = steer * PHYSICS.MOVE_SPEED;
+    this.vx += (targetVx - this.vx) * Math.min(1, PHYSICS.MOVE_RESPONSE * dt);
+    if (Math.abs(this.vx) < 1 && steer === 0) this.vx = 0;
+    if (steer !== 0) this.facing = steer > 0 ? 1 : -1;
     this.x += this.vx * dt;
 
     // Vertical: gravity integration.
